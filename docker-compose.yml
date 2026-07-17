@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  vocab-quiz:
+    build: .
+    container_name: vocab-quiz
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # 持久化数据（数据库、上传文件、日志）
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    environment:
+      # ===== LLM 配置（可选，不配置则使用内置 Mock 词库）=====
+      - LLM_ENABLED=false
+      # - LLM_API_KEY=sk-your-key-here
+      # - LLM_API_BASE=https://api.openai.com/v1
+      # - LLM_MODEL=gpt-4o-mini
+
+      # ===== 切片配置 =====
+      - WORDS_PER_SLICE=15
+
+      # ===== 服务器 =====
+      - HOST=0.0.0.0
+      - PORT=8000
